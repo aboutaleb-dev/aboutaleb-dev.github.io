@@ -1,0 +1,200 @@
+/* ==========================================================================
+   abtlb-dev — minimal dark & deep blue portfolio
+   ========================================================================== */
+
+:root {
+  --bg: #060a14;
+  --card: #0b1222;
+  --border-blue: rgba(76, 130, 255, 0.28);
+  --blue: #4c82ff;
+  --blue-light: #8ab2ff;
+  --text: #e2e8f5;
+  --muted: #8b94ab;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--blue);
+  color: #04081a;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  width: min(680px, 100% - 2.5rem);
+  padding: 3rem 0;
+  text-align: center;
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+  width: 189px;
+  height: 189px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  padding: 5px;
+  object-fit: cover;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, var(--blue-light), var(--blue)) border-box;
+  animation: fade 0.8s var(--ease) both;
+}
+
+/* ---------- Name & role ---------- */
+.name {
+  margin-top: 1.3rem;
+  font-size: clamp(1.7rem, 5.5vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(120deg, var(--blue-light), var(--blue) 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fade 0.8s 0.1s var(--ease) both;
+}
+
+.role {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: fade 0.8s 0.2s var(--ease) both;
+}
+
+/* ---------- Links (icons only) ---------- */
+.links {
+  margin-top: 1.6rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  animation: fade 0.8s 0.3s var(--ease) both;
+}
+
+.links a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 1.15rem;
+  color: #a6afc6;
+  border: 2px solid rgba(76, 130, 255, 0.6);
+  border-radius: 50%;
+  transition: background-color 0.35s var(--ease);
+}
+
+.links a:hover {
+  background: rgba(76, 130, 255, 0.14);
+}
+
+/* ---------- Section labels ---------- */
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Tech stack ---------- */
+.stack {
+  margin-top: 2.4rem;
+}
+
+.stack-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  animation: fade 0.8s 0.4s var(--ease) both;
+}
+
+.stack-tags li {
+  padding: 0.4rem 1rem;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 2px solid var(--border-blue);
+  border-radius: 999px;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.stack-tags li:hover {
+  color: var(--blue-light);
+  border-color: var(--blue);
+  background: rgba(76, 130, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 2.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* ---------- Animation ---------- */
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  .name,
+  .role,
+  .links,
+  .stack-tags {
+    animation: none;
+  }
+  .links a,
+  .stack-tags li {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding: 2.5rem 0;
+  }
+}
