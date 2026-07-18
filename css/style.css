@@ -67,7 +67,7 @@ a {
 
 /* ---------- Name & role ---------- */
 .name {
-  margin-top: 1.3rem;
+  margin-top: 1.5rem;
   font-size: clamp(1.7rem, 5.5vw, 2.3rem);
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -87,9 +87,18 @@ a {
   animation: fade 0.8s 0.2s var(--ease) both;
 }
 
+/* ---------- Bio ---------- */
+.bio {
+  margin: 1.5rem auto 0;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  color: var(--muted);
+  animation: fade 0.8s 0.4s var(--ease) both;
+}
+
 /* ---------- Links (icons only) ---------- */
 .links {
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
   display: flex;
   justify-content: center;
   gap: 0.7rem;
@@ -124,7 +133,7 @@ a {
 
 /* ---------- Tech stack ---------- */
 .stack {
-  margin-top: 2.4rem;
+  margin-top: 2.5rem;
 }
 
 .stack-tags {
@@ -133,7 +142,8 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.55rem;
-  animation: fade 0.8s 0.4s var(--ease) both;
+  animation: fade 0.8s 0.5s var(--ease) both;
+  cursor: default;
 }
 
 .stack-tags li {
@@ -158,9 +168,60 @@ a {
   transform: translateY(-3px);
 }
 
+/* ---------- Sample works ---------- */
+.works {
+  margin-top: 2.5rem;
+}
+
+.works-list {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+  animation: fade 0.8s 0.6s var(--ease) both;
+}
+
+.work-card {
+  display: block;
+  padding: 1rem 1.2rem;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--border-blue);
+  border-radius: 14px;
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.work-card:hover {
+  border-color: var(--blue);
+  background: rgba(76, 130, 255, 0.12);
+}
+
+.work-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.work-title i {
+  font-size: 0.75rem;
+  color: var(--blue);
+}
+
+.work-desc {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
 /* ---------- Footer ---------- */
 .footer {
-  margin-top: 2.6rem;
+  margin-top: 3rem;
   font-size: 0.8rem;
   color: var(--muted);
   opacity: 0.7;
@@ -182,12 +243,15 @@ a {
   .avatar,
   .name,
   .role,
+  .bio,
   .links,
-  .stack-tags {
+  .stack-tags,
+  .works-list {
     animation: none;
   }
   .links a,
-  .stack-tags li {
+  .stack-tags li,
+  .work-card {
     transition: none;
   }
 }
